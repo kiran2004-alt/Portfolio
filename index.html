@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amritpal Singh — BI Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #0d0d0d;
+    --surface: #151515;
+    --border: #222;
+    --accent: #f4a623;
+    --accent2: #2dd4bf;
+    --text: #f0ede8;
+    --muted: #888;
+    --tag-bg: #1c1c1c;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 999;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5vw;
+    background: rgba(13,13,13,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── WRAPPER ── */
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 5vw; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 4rem;
+    padding-top: 5rem;
+    position: relative;
+  }
+
+  /* animated grid lines background */
+  #hero::after {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 70% 80% at 75% 50%, black 40%, transparent 100%);
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  .hero-text { position: relative; z-index: 2; }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: .6rem;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 28px; height: 1px; background: var(--accent);
+    display: inline-block;
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    margin-bottom: 0.6rem;
+  }
+  .hero-name .line2 { color: var(--accent); }
+
+  .hero-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.85rem; color: var(--muted);
+    letter-spacing: 0.05em;
+    margin-bottom: 1.8rem;
+  }
+
+  .hero-desc {
+    font-size: 1.05rem; color: #b0aca6;
+    max-width: 440px;
+    margin-bottom: 2.4rem;
+  }
+
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: .75rem 1.6rem;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: all .22s;
+    cursor: pointer; border: none;
+  }
+  .btn-primary {
+    background: var(--accent); color: #0d0d0d;
+    font-weight: 500;
+  }
+  .btn-primary:hover { background: #ffba42; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  /* hero image */
+  .hero-visual {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .avatar-wrap {
+    position: relative;
+    width: clamp(260px, 28vw, 380px);
+    aspect-ratio: 1;
+  }
+  .avatar-ring {
+    position: absolute; inset: -16px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    animation: spin 20s linear infinite;
+  }
+  .avatar-ring::before {
+    content: '';
+    position: absolute; top: -3px; left: 50%;
+    transform: translateX(-50%);
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent);
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .avatar-img {
+    width: 100%; aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+    background: var(--surface);
+    border: 3px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  /* Placeholder monogram when no photo */
+  .avatar-monogram {
+    width: 100%; aspect-ratio: 1;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #1a1a1a 0%, #252525 100%);
+    border: 3px solid #2a2a2a;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(4rem, 8vw, 6.5rem);
+    font-weight: 800;
+    color: var(--accent);
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+
+  .avatar-badge {
+    position: absolute; bottom: 10%; right: -8%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .6rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+  }
+  .avatar-badge .dot { color: var(--accent2); margin-right: .4rem; }
+
+  /* stats strip */
+  .stats-strip {
+    display: flex; gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+  .stat {
+    flex: 1; padding: 1.2rem 1.4rem;
+    border-right: 1px solid var(--border);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.8rem;
+    color: var(--accent); letter-spacing: -0.03em;
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin-top: .1rem;
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 6rem 0; }
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: .5rem;
+  }
+  .section-label::before { content: '//'; opacity: .5; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: clamp(2rem, 4vw, 3.2rem);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--muted); max-width: 520px; font-size: .95rem; }
+
+  /* ── SKILLS SUMMARY ── */
+  #skills { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-top: 3rem;
+  }
+  .skill-card {
+    background: var(--bg);
+    padding: 1.8rem;
+    transition: background .2s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height .3s;
+  }
+  .skill-card:hover::before { height: 100%; }
+  .skill-card:hover { background: #111; }
+  .skill-icon { font-size: 1.6rem; margin-bottom: .8rem; }
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1rem;
+    margin-bottom: .6rem;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .8rem; }
+  .tag {
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.05em;
+    padding: .2rem .55rem; border-radius: 3px;
+  }
+  .tag.accent { border-color: var(--accent); color: var(--accent); background: rgba(244,166,35,0.08); }
+
+  /* ── PROJECTS ── */
+  #projects { position: relative; }
+
+  .projects-list { margin-top: 3rem; display: flex; flex-direction: column; gap: 1px; }
+
+  .project-item {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 2rem 2.2rem;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 2rem;
+    background: var(--surface);
+    transition: border-color .2s, transform .2s;
+    margin-bottom: .6rem;
+  }
+  .project-item:hover { border-color: #333; transform: translateX(6px); }
+
+  .project-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: .5rem;
+  }
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1.25rem;
+    margin-bottom: .5rem;
+    letter-spacing: -0.02em;
+  }
+  .project-desc { color: #999; font-size: .9rem; line-height: 1.65; }
+
+  .project-metric {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.5rem;
+    color: var(--accent); letter-spacing: -0.03em;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .project-metric small {
+    display: block; font-family: 'DM Mono', monospace;
+    font-size: 0.62rem; color: var(--muted);
+    font-weight: 400; letter-spacing: 0.08em;
+    margin-top: .2rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+
+  .exp-list { margin-top: 3rem; }
+
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-left { padding-top: .2rem; }
+  .exp-period {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--accent);
+    letter-spacing: 0.08em;
+    margin-bottom: .4rem;
+  }
+  .exp-company {
+    font-size: .85rem; color: var(--muted);
+    margin-bottom: .3rem;
+  }
+  .exp-loc {
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem; color: #555;
+    letter-spacing: 0.06em;
+  }
+
+  .exp-right {}
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1.3rem;
+    letter-spacing: -0.02em;
+    margin-bottom: .3rem;
+  }
+  .exp-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; color: var(--accent2);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li {
+    position: relative;
+    padding-left: 1.4rem;
+    color: #999; font-size: .9rem;
+    margin-bottom: .55rem;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '→';
+    position: absolute; left: 0;
+    color: var(--accent); font-size: .8rem;
+  }
+
+  /* education inline */
+  .edu-block {
+    margin-top: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.8rem 2rem;
+    background: var(--bg);
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2rem;
+  }
+  .edu-degree {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1.1rem;
+  }
+  .edu-school { color: var(--muted); font-size: .88rem; margin-top: .25rem; }
+  .edu-thesis {
+    margin-top: .8rem;
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem; color: #666;
+    letter-spacing: 0.04em;
+    max-width: 420px;
+    line-height: 1.6;
+  }
+  .edu-year {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.4rem;
+    color: var(--accent); letter-spacing: -0.03em;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* certs strip */
+  .certs-strip {
+    display: flex; gap: .8rem; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .cert-badge {
+    display: flex; align-items: center; gap: .5rem;
+    border: 1px solid var(--border); border-radius: 4px;
+    padding: .55rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: .68rem; color: var(--muted);
+    letter-spacing: 0.05em;
+    transition: border-color .2s, color .2s;
+  }
+  .cert-badge:hover { border-color: var(--accent2); color: var(--accent2); }
+  .cert-badge .cert-icon { font-size: 1rem; }
+
+  /* ── CONTACT ── */
+  #contact { padding: 5rem 0 6rem; }
+  .contact-box {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3.5rem;
+    background: var(--surface);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    position: relative; overflow: hidden;
+  }
+  .contact-box::before {
+    content: '';
+    position: absolute; bottom: -60px; right: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244,166,35,0.12), transparent 70%);
+    pointer-events: none;
+  }
+  .contact-heading {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    letter-spacing: -0.03em; line-height: 1.15;
+  }
+  .contact-heading span { color: var(--accent); }
+  .contact-sub { color: var(--muted); font-size: .9rem; margin-top: .8rem; }
+
+  .contact-links { display: flex; flex-direction: column; gap: .8rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: .8rem;
+    color: var(--text); text-decoration: none;
+    font-family: 'DM Mono', monospace; font-size: .8rem;
+    padding: .8rem 1rem;
+    border: 1px solid var(--border); border-radius: 5px;
+    transition: all .2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); transform: translateX(4px); }
+  .contact-link .icon { font-size: 1.1rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 5vw;
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'DM Mono', monospace;
+    font-size: .65rem; color: #555;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    #hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-visual { order: -1; }
+    .hero-desc { margin: 0 auto 2rem; }
+    .hero-ctas { justify-content: center; }
+    .hero-eyebrow { justify-content: center; }
+    .stats-strip { flex-direction: column; }
+    .exp-item { grid-template-columns: 1fr; gap: 1rem; }
+    .contact-box { grid-template-columns: 1fr; }
+    .project-item { grid-template-columns: 1fr; }
+    .project-metric { text-align: left; }
+    .edu-block { grid-template-columns: 1fr; }
+    .avatar-badge { right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#hero">AS<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="wrap">
+  <section id="hero">
+    <div class="hero-text">
+      <div class="hero-eyebrow">Available for opportunities</div>
+      <h1 class="hero-name">
+        Amritpal<br>
+        <span class="line2">Singh.</span>
+      </h1>
+      <p class="hero-title">Business Intelligence Analyst &nbsp;·&nbsp; Prague, CZ</p>
+      <p class="hero-desc">
+        Transforming raw operational data into strategic business insights. 
+        Specialising in Power BI, SQL, and SAP S/4HANA — currently at LEGO Group.
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="https://linkedin.com/in/amritpal-singh-122a05247" target="_blank">LinkedIn Profile</a>
+        <a class="btn btn-outline" href="#projects">View Projects</a>
+      </div>
+
+      <div class="stats-strip fade-up">
+        <div class="stat">
+          <div class="stat-num">2+</div>
+          <div class="stat-label">Years in BI</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">$577K</div>
+          <div class="stat-label">Revenue Analysed</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">46K+</div>
+          <div class="stat-label">Units Tracked</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="avatar-wrap">
+        <div class="avatar-ring"></div>
+        <div class="avatar-monogram">AS</div>
+        <div class="avatar-badge">
+          <span class="dot">●</span> Open to work
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <div class="fade-up">
+      <div class="section-label">What I bring</div>
+      <h2 class="section-title">Core Competencies</h2>
+      <p class="section-sub">A focused technical stack built through real-world BI delivery at enterprise scale.</p>
+    </div>
+
+    <div class="skills-grid fade-up">
+      <div class="skill-card">
+        <div class="skill-icon">📊</div>
+        <div class="skill-name">BI & Visualisation</div>
+        <p style="color:var(--muted);font-size:.85rem;">Building dashboards that tell stories — from KPI tracking to executive reporting.</p>
+        <div class="skill-tags">
+          <span class="tag accent">Power BI</span>
+          <span class="tag">DAX</span>
+          <span class="tag">Dashboards</span>
+          <span class="tag">Excel Advanced</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🗄️</div>
+        <div class="skill-name">SQL & Data Analysis</div>
+        <p style="color:var(--muted);font-size:.85rem;">From complex joins to seasonal trend analysis, turning databases into decisions.</p>
+        <div class="skill-tags">
+          <span class="tag accent">SQL</span>
+          <span class="tag">Joins & Subqueries</span>
+          <span class="tag">Aggregations</span>
+          <span class="tag">Power Query</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-name">ERP Systems</div>
+        <p style="color:var(--muted);font-size:.85rem;">Hands-on configuration and end-to-end process execution in enterprise environments.</p>
+        <div class="skill-tags">
+          <span class="tag accent">SAP S/4HANA</span>
+          <span class="tag">FI / MM / SD</span>
+          <span class="tag">Procure-to-Pay</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🐍</div>
+        <div class="skill-name">Programming</div>
+        <p style="color:var(--muted);font-size:.85rem;">Scripting, data wrangling, and lightweight front-end development.</p>
+        <div class="skill-tags">
+          <span class="tag accent">Python</span>
+          <span class="tag">Pandas</span>
+          <span class="tag">C#</span>
+          <span class="tag">HTML / CSS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="wrap">
+    <div class="fade-up">
+      <div class="section-label">Selected work</div>
+      <h2 class="section-title">Projects</h2>
+      <p class="section-sub">End-to-end analytical projects spanning supply chain, sales, and enterprise systems.</p>
+    </div>
+
+    <div class="projects-list fade-up">
+
+      <div class="project-item">
+        <div>
+          <div class="project-period">2025 — Present</div>
+          <div class="project-name">Supply Chain Dashboard (Power BI)</div>
+          <p class="project-desc">
+            Designed an end-to-end Power BI dashboard analysing revenue, units sold, supplier risk, and transportation costs. 
+            Delivered actionable insights to streamline procurement decisions and highlight cost-saving opportunities across the supply chain.
+          </p>
+          <div class="skill-tags" style="margin-top:1rem;">
+            <span class="tag accent">Power BI</span>
+            <span class="tag">DAX</span>
+            <span class="tag">Supply Chain</span>
+            <span class="tag">KPI Design</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-metric">$577K<small>Revenue Analysed</small></div>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div>
+          <div class="project-period">2024 — 2025</div>
+          <div class="project-name">Sales & Inventory Analysis (SQL)</div>
+          <p class="project-desc">
+            Built a comprehensive SQL analysis pipeline identifying dead stock, seasonal trends, and revenue performance. 
+            Leveraged JOINs, COALESCE, and window functions to surface actionable inventory insights for business stakeholders.
+          </p>
+          <div class="skill-tags" style="margin-top:1rem;">
+            <span class="tag accent">SQL</span>
+            <span class="tag">Inventory Management</span>
+            <span class="tag">Seasonal Analysis</span>
+            <span class="tag">Reporting</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-metric">46K+<small>Units Tracked</small></div>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div>
+          <div class="project-period">2024</div>
+          <div class="project-name">SAP S/4HANA Integration Project</div>
+          <p class="project-desc">
+            Configured Financial Accounting (FI) and Materials Management (MM) modules, executing the full Procure-to-Pay cycle.
+            Performed rigorous system testing and validation to ensure data integrity across procurement workflows.
+          </p>
+          <div class="skill-tags" style="margin-top:1rem;">
+            <span class="tag accent">SAP S/4HANA</span>
+            <span class="tag">FI Module</span>
+            <span class="tag">MM Module</span>
+            <span class="tag">P2P Cycle</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-metric">FI+MM<small>Modules Configured</small></div>
+        </div>
+      </div>
+
+      <div class="project-item">
+        <div>
+          <div class="project-period">2025 — 2026</div>
+          <div class="project-name">Bachelor's Thesis: Data-Driven Reporting Frameworks</div>
+          <p class="project-desc">
+            Research into evaluating data-driven reporting frameworks that improve quality and efficiency in business decision-making. 
+            Designing optimised reporting structures using data visualisation and performance measurement principles.
+          </p>
+          <div class="skill-tags" style="margin-top:1rem;">
+            <span class="tag accent">Research</span>
+            <span class="tag">Data Visualisation</span>
+            <span class="tag">KPI Frameworks</span>
+            <span class="tag">Academic</span>
+          </div>
+        </div>
+        <div>
+          <div class="project-metric">BSc<small>Thesis Project</small></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrap">
+    <div class="fade-up">
+      <div class="section-label">Career</div>
+      <h2 class="section-title">Experience &amp; Education</h2>
+      <p class="section-sub">Building on academic foundations with hands-on enterprise BI delivery.</p>
+    </div>
+
+    <div class="exp-list fade-up">
+
+      <div class="exp-item">
+        <div class="exp-left">
+          <div class="exp-period">Feb 2026 — Present</div>
+          <div class="exp-company">LEGO Group</div>
+          <div class="exp-loc">📍 Prague, CZ</div>
+        </div>
+        <div class="exp-right">
+          <div class="exp-role">Business Intelligence Analyst</div>
+          <div class="exp-type">Part-Time</div>
+          <ul class="exp-bullets">
+            <li>Build and maintain Power BI dashboards for maintenance KPIs and equipment performance monitoring.</li>
+            <li>Use SQL to extract, transform, and analyse operational data across business units.</li>
+            <li>Support managers with data-driven insights to improve operational efficiency.</li>
+            <li>Automate reporting pipelines to increase accuracy and significantly reduce manual effort.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Education -->
+    <div class="fade-up" style="margin-top:3rem;">
+      <div class="section-label">Education</div>
+      <div class="edu-block">
+        <div>
+          <div class="edu-degree">BSc Information Technology</div>
+          <div class="edu-school">Czech University of Life Sciences, Prague</div>
+          <div class="edu-thesis">
+            Thesis: "Data-Driven Reporting for Business Decision-Making" — 
+            Researching and evaluating frameworks that improve the quality and efficiency of reporting structures 
+            using data visualisation and performance measurement principles.
+          </div>
+        </div>
+        <div>
+          <div class="edu-year">2026</div>
+          <div style="font-family:'DM Mono',monospace;font-size:.65rem;color:var(--muted);text-align:right;margin-top:.3rem;">Expected Grad.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Certs -->
+    <div class="fade-up" style="margin-top:2.5rem;">
+      <div class="section-label">Certifications</div>
+      <div class="certs-strip">
+        <div class="cert-badge"><span class="cert-icon">🎓</span> Google Data Analytics Professional</div>
+        <div class="cert-badge"><span class="cert-icon">🏅</span> IBM Data Science Professional</div>
+      </div>
+    </div>
+
+    <!-- Languages -->
+    <div class="fade-up" style="margin-top:2.5rem;">
+      <div class="section-label">Languages</div>
+      <div class="certs-strip">
+        <div class="cert-badge"><span class="cert-icon">🇬🇧</span> English — Professional</div>
+        <div class="cert-badge"><span class="cert-icon">🇨🇿</span> Czech — B1</div>
+        <div class="cert-badge"><span class="cert-icon">🇮🇳</span> Hindi / Punjabi — Native</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box fade-up">
+      <div>
+        <h2 class="contact-heading">Let's work<br><span>together.</span></h2>
+        <p class="contact-sub">Open to BI analyst roles, data consulting, or freelance data projects. Based in Prague — available remotely too.</p>
+      </div>
+      <div class="contact-links">
+        <a class="contact-link" href="mailto:apdhillon5@gmail.com">
+          <span class="icon">✉️</span> apdhillon5@gmail.com
+        </a>
+        <a class="contact-link" href="tel:+420608498891">
+          <span class="icon">📞</span> +420 608 498 891
+        </a>
+        <a class="contact-link" href="https://linkedin.com/in/amritpal-singh-122a05247" target="_blank">
+          <span class="icon">💼</span> linkedin.com/in/amritpal-singh-122a05247
+        </a>
+        <a class="contact-link" href="#hero">
+          <span class="icon">📄</span> Download CV (add your PDF link)
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Amritpal Singh</span>
+  <span>Built with HTML · CSS · JS</span>
+</footer>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
